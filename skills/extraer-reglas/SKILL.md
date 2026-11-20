@@ -22,6 +22,9 @@ algo nuevo sin legacy (usa `/desde-cero`) o si el legacy se queda como está.
    El documento va siempre a `docs/reglas.md`.
 2. **Mapea el legacy sin juzgarlo.** Aunque el diseño sea malo, sus reglas son las que el negocio
    espera. Recorre, en este orden:
+   - **Flujo completo:** si hay frontend, sigue cada operación de la pantalla al servicio y de ahí al
+     procedimiento almacenado (SP). Anota la cadena (pantalla → endpoint → SP) en cada regla. Las
+     validaciones del frontend también son reglas.
    - **Puntos de entrada:** endpoints, comandos o funciones; cómo se invocan (HTTP, eventos, cron);
      qué parámetros reciben.
    - **Validaciones:** qué se valida, qué provoca un rechazo, validaciones condicionales
@@ -31,6 +34,9 @@ algo nuevo sin legacy (usa `/desde-cero`) o si el legacy se queda como está.
    - **Permisos:** quién puede hacer qué; roles; umbrales que piden aprobación.
    - **Errores:** qué se captura; rollbacks, reintentos o compensaciones; qué falla sin bloquear.
    - **Efectos secundarios:** correos, notificaciones, auditoría, llamadas a otros servicios.
+   - **Stored procedures:** gran parte de las reglas vive ahí. Lee todo el cuerpo del SP y los SP que llama.
+     Lee [references/stored-procedures.md](references/stored-procedures.md) solo cuando el flujo llegue a un SP
+     (cursores, transacciones, tablas temporales, triggers, SP que llaman a otros SP).
    - **Reglas implícitas, las más peligrosas:** filtros en consultas SQL (`WHERE`, `GROUP BY`),
      archivos de configuración, valores por defecto o fijos en el código, comportamiento que depende
      de los datos y no del código.
@@ -38,7 +44,8 @@ algo nuevo sin legacy (usa `/desde-cero`) o si el legacy se queda como está.
    por las categorías del paso 2. Encabeza el documento con: servicio legacy, alcance del servicio
    nuevo y fecha de extracción. Cada regla lleva:
    - **Descripción** en lenguaje de negocio: qué hace, no cómo está implementada.
-   - **Ubicación en el legacy:** archivo, función y líneas (todas, si está repartida).
+   - **Ubicación en el legacy:** archivo, función y líneas (todas, si está repartida); para un SP, su nombre
+     y el flujo pantalla → servicio → SP.
    - **Entrada y salida esperadas**, con un ejemplo.
    - **Casos especiales**: qué pasa con cero, vacío, inexistente, cerrado…
    - **Estado para el servicio nuevo:** Mantener, Cambiar (y cómo), Eliminar o Por confirmar.
@@ -69,6 +76,7 @@ y el estado de cada regla lo decide ella. Espera sus respuestas.
   commiteado en `main`.
 
 ## Siguiente
+- `/consolidar-reglas` si hay muchas reglas y quieres unir las repetidas.
 - `/desde-cero` para especificar el servicio nuevo con `docs/reglas.md` como base: respeta las reglas
   marcadas «Mantener» y documenta cómo cambian las marcadas «Cambiar».
 - `/reparto` si la implementación del servicio nuevo es grande.

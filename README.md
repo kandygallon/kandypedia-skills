@@ -22,7 +22,8 @@ cómo se sabe que terminó.**
 | **Planificar** | | |
 | [`desde-cero`](skills/desde-cero/SKILL.md) | Proyecto nuevo: las preguntas antes de programar | `docs/especificacion.md` |
 | [`analizar-existente`](skills/analizar-existente/SKILL.md) | Entender código que ya existe antes de tocarlo | `docs/diagnostico.md` |
-| [`extraer-reglas`](skills/extraer-reglas/SKILL.md) | Sacar las reglas de negocio de un sistema viejo antes de migrarlo | `docs/reglas.md` |
+| [`extraer-reglas`](skills/extraer-reglas/SKILL.md) | Sacar las reglas de negocio de un sistema viejo (incluidos sus stored procedures) antes de migrarlo | `docs/reglas.md` |
+| [`consolidar-reglas`](skills/consolidar-reglas/SKILL.md) | Agrupar reglas duplicadas, contradictorias o unibles, sin perder el rastro de las originales | `docs/reglas-consolidadas.md` |
 | **Trabajar en paralelo** | | |
 | [`reparto`](skills/reparto/SKILL.md) | Dividir el trabajo en tareas que no tocan los mismos archivos | `docs/reparto.md` |
 | [`contrato`](skills/contrato/SKILL.md) | Fijar cómo se comunican las partes antes de separarlas | `docs/contrato.md` |
@@ -33,6 +34,7 @@ cómo se sabe que terminó.**
 | **Calidad** | | |
 | [`tests-primero`](skills/tests-primero/SKILL.md) | Ejemplos y tests antes que el código | Tests y el código mínimo |
 | [`revision-independiente`](skills/revision-independiente/SKILL.md) | Una revisión con ojos frescos, en un chat nuevo | Hallazgos y una decisión |
+| [`verificar-equivalencia`](skills/verificar-equivalencia/SKILL.md) | Comprobar que el servicio nuevo se comporta como el viejo, regla por regla | `docs/equivalencia.md` |
 | **Cada día** | | |
 | [`bitacora`](skills/bitacora/SKILL.md) | Cerrar la sesión: qué se hizo, qué queda y qué sigue mañana | Una entrada en tu bitácora (o `docs/bitacora.md` si no tienes) y los pendientes |
 
@@ -47,7 +49,8 @@ activan cuando tú las llamas**. Las otras tres el agente puede usarlas solo cua
 **Código que ya existe:** igual, pero empieza con `analizar-existente`.
 
 **Migración de un sistema viejo:** `extraer-reglas` → revisa las dudas con quien conoce el negocio →
-`desde-cero` con `docs/reglas.md` → y sigue igual.
+`consolidar-reglas` (opcional) → `desde-cero` con las reglas → y sigue igual. Al terminar,
+`verificar-equivalencia` contra el sistema viejo.
 
 **Al final de cada día:** `bitacora`.
 

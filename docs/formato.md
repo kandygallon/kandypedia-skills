@@ -31,8 +31,8 @@ disable-model-invocation: true
 - **`description`**: qué hace **y** cuándo usarla, con las palabras que diría alguien que la necesita. Concreta:
   el agente decide si usarla leyendo solo esto. Máximo unos 300 caracteres. **Nunca** «antes de cualquier cosa».
 - **`disable-model-invocation: true`** solo en las skills que dirigen el trabajo y que debe lanzar la persona:
-  `desde-cero`, `analizar-existente`, `extraer-reglas`, `reparto`, `contrato`, `worktrees`, `integrar`,
-  `revision-independiente`, `bitacora`. Las demás (`archivos-compartidos`, `antes-del-merge`, `tests-primero`) el agente puede
+  `desde-cero`, `analizar-existente`, `extraer-reglas`, `consolidar-reglas`, `reparto`, `contrato`, `worktrees`,
+  `integrar`, `revision-independiente`, `verificar-equivalencia`, `bitacora`. Las demás (`archivos-compartidos`, `antes-del-merge`, `tests-primero`) el agente puede
   usarlas solo cuando vienen al caso.
 
 ## Cuerpo del `SKILL.md`
@@ -65,7 +65,7 @@ Si necesitas un ejemplo completo, lee [references/ejemplo.md](references/ejemplo
 ## Reglas que no se rompen
 
 1. **Cada plan va a un archivo fijo de `docs/`**: `docs/especificacion.md`, `docs/diagnostico.md`,
-   `docs/reglas.md`, `docs/reparto.md`, `docs/contrato.md`. Y se commitea en `main` antes de crear worktrees.
+   `docs/reglas.md`, `docs/reglas-consolidadas.md`, `docs/reparto.md`, `docs/contrato.md`, `docs/equivalencia.md`. Y se commitea en `main` antes de crear worktrees.
    (En equipos que trabajan con pull requests, «`main`» es la rama de la que salen los worktrees.)
 2. **Las decisiones de negocio son de la persona.** El agente presenta y espera: `**DETENTE.**`
 3. **`main` no se toca sin aprobación.** Nada de `git reset --hard`, `git rebase -i`, `git add .` ni `git add -A`.
