@@ -15,13 +15,15 @@ disable-model-invocation: true
 calidad del código (usa `/revision-independiente`).
 
 ## Pasos
-1. Lee `docs/reglas.md` y su checklist. Las reglas con estado «Cambiar» o «Eliminar» **no** deben ser
-   equivalentes: anota la diferencia esperada.
+1. Lee `docs/reglas.md` y su checklist, y `docs/reglas-consolidadas.md` si existe. Trabaja siempre por
+   R-xxx y anota a qué CR pertenece cada una. Las reglas con estado «Cambiar» o «Eliminar» (o en
+   «Eliminadas») **no** deben ser equivalentes: anota la diferencia esperada.
 2. Comprueba el entorno. Ambos sistemas deben usar bases de **pruebas**, nunca producción, con el mismo estado
-   inicial y datos inventados.
+   inicial y datos inventados. Decide cómo se vuelve a ese estado entre casos (script de datos o respaldo) y
+   dónde se compara: en el mismo punto en los dos sistemas, normalmente el endpoint que usa el frontend.
 
-**DETENTE.** Pide a la persona que confirme cómo se ejecuta cada sistema y que las bases son de pruebas. No
-ejecutes nada hasta que lo confirme.
+**DETENTE.** Pide a la persona que confirme cómo se ejecuta cada sistema, que las bases son de pruebas y cómo
+se restaura el estado inicial. No ejecutes nada hasta que lo confirme.
 
 3. Arma los casos: al menos uno normal y uno frontera o de error por regla, con su R-xxx. Lee
    [references/comparacion.md](references/comparacion.md) solo cuando necesites decidir qué comparar y cómo
@@ -31,7 +33,7 @@ ejecutes nada hasta que lo confirme.
 5. Compara respuesta (estado, cuerpo, errores) y efectos: filas cambiadas, auditoría, correos o llamadas a otros
    servicios. Clasifica cada caso: **Igual**, **Diferencia esperada** (regla Cambiar o Eliminar) o
    **Diferencia no esperada**.
-6. Escribe `docs/equivalencia.md`: una fila por regla con sus casos, el resultado y, si difiere, la entrada, lo que
+6. Escribe `docs/equivalencia.md`: una fila por regla (R-xxx, con su CR) con sus casos, el resultado y, si difiere, la entrada, lo que
    hizo cada sistema y la regla afectada. No corrijas código: solo reporta.
 
 **DETENTE.** Presenta el reporte. La persona decide si cada diferencia es un bug del nuevo, un error del viejo

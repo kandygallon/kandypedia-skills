@@ -20,5 +20,6 @@ anota en qué capas existía: el servicio nuevo decide dónde la aplica, pero la
 exigiéndola.
 
 ## Siempre
-- Cada R-xxx aparece en una sola CR.
+- Cada R-xxx termina en una sola CR o en «Eliminadas». Mientras hay una contradicción abierta, las reglas
+  afectadas quedan en espera, no en una CR.
 - Si dudas, no unas: déjala independiente y anótalo.

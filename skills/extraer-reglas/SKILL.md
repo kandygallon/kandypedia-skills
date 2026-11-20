@@ -22,9 +22,9 @@ algo nuevo sin legacy (usa `/desde-cero`) o si el legacy se queda como está.
    El documento va siempre a `docs/reglas.md`.
 2. **Mapea el legacy sin juzgarlo.** Aunque el diseño sea malo, sus reglas son las que el negocio
    espera. Recorre, en este orden:
-   - **Flujo completo:** si hay frontend, sigue cada operación de la pantalla al servicio y de ahí al
-     procedimiento almacenado (SP). Anota la cadena (pantalla → endpoint → SP) en cada regla. Las
-     validaciones del frontend también son reglas.
+   - **Flujo completo:** si hay frontend, sigue cada operación de la pantalla al servicio y, si los hay,
+     a los procedimientos almacenados (SP). Anota la cadena (pantalla → endpoint → SP) en cada regla.
+     Las validaciones del frontend también son reglas.
    - **Puntos de entrada:** endpoints, comandos o funciones; cómo se invocan (HTTP, eventos, cron);
      qué parámetros reciben.
    - **Validaciones:** qué se valida, qué provoca un rechazo, validaciones condicionales
@@ -34,7 +34,7 @@ algo nuevo sin legacy (usa `/desde-cero`) o si el legacy se queda como está.
    - **Permisos:** quién puede hacer qué; roles; umbrales que piden aprobación.
    - **Errores:** qué se captura; rollbacks, reintentos o compensaciones; qué falla sin bloquear.
    - **Efectos secundarios:** correos, notificaciones, auditoría, llamadas a otros servicios.
-   - **Stored procedures:** gran parte de las reglas vive ahí. Lee todo el cuerpo del SP y los SP que llama.
+   - **Stored procedures, si los hay:** a menudo gran parte de las reglas vive ahí. Lee todo el cuerpo del SP y los SP que llama.
      Lee [references/stored-procedures.md](references/stored-procedures.md) solo cuando el flujo llegue a un SP
      (cursores, transacciones, tablas temporales, triggers, SP que llaman a otros SP).
    - **Reglas implícitas, las más peligrosas:** filtros en consultas SQL (`WHERE`, `GROUP BY`),

@@ -23,16 +23,19 @@ disable-model-invocation: true
    - **Independiente:** se queda como está.
    Para decidir, lee [references/criterios.md](references/criterios.md) solo cuando dudes entre «unible» y «independiente».
 3. Para cada grupo propone: la regla consolidada (CR-001, CR-002…), los R-xxx que reemplaza y qué se pierde o
-   cambia al unirlos. No borres nada: cada R-xxx original debe aparecer en una sola CR.
-4. Las contradicciones **no se resuelven**: preséntalas con la entrada de ejemplo y el resultado de cada regla.
+   cambia al unirlos. No borres nada: al final, cada R-xxx original estará en una sola CR o en «Eliminadas».
+4. Las contradicciones **no se resuelven** ni se unen: preséntalas con la entrada de ejemplo y el resultado de
+   cada regla. Una regla en contradicción no entra en ninguna CR, y tampoco las que se unirían con ella:
+   quedan «en espera» hasta que la persona decida.
 5. Escribe `docs/reglas-consolidadas.md` con: resumen (cuántas reglas había y cuántas quedan), tabla CR → R-xxx
    originales, las propuestas, las contradicciones y las dudas.
 
 **DETENTE.** Presenta `docs/reglas-consolidadas.md`. La persona aprueba o rechaza cada unión y decide cuál regla
 gana en cada contradicción. Si no tiene la respuesta, que la consulte con quien conoce el negocio.
 
-6. Actualiza el documento con sus decisiones y marca cada CR como Aprobada, Rechazada o Por confirmar.
-   Comprueba que no quedó ningún R-xxx sin CR.
+6. Actualiza el documento con sus decisiones: marca cada CR como Aprobada, Rechazada o Por confirmar, crea
+   las CR que quedaban en espera y pasa a «Eliminadas» las reglas que perdieron una contradicción (con su
+   estado en `docs/reglas.md` cambiado a Eliminar). Comprueba que no quedó ningún R-xxx sin destino.
 7. Cuando la persona lo apruebe, commitéalo en `main` antes de especificar el servicio nuevo o crear worktrees:
    ```bash
    git add docs/reglas-consolidadas.md

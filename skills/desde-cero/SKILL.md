@@ -13,6 +13,9 @@ disable-model-invocation: true
 
 **No la uses** si ya hay código que modificar: usa `/analizar-existente`.
 
+**Si es una migración:** antes de preguntar, lee `docs/reglas-consolidadas.md` si existe; si no,
+`docs/reglas.md`. Las reglas aprobadas son requisitos: no las vuelvas a preguntar.
+
 ## Pasos
 1. No escribas código. Haz estas seis preguntas **de una en una**, en este orden. Espera cada respuesta
    antes de la siguiente y ajusta la siguiente pregunta a lo que oíste.
