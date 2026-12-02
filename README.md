@@ -33,16 +33,19 @@ cómo se sabe que terminó.**
 | **Calidad** | | |
 | [`tests-primero`](skills/tests-primero/SKILL.md) | Ejemplos y tests antes que el código | Tests y el código mínimo |
 | [`revision-independiente`](skills/revision-independiente/SKILL.md) | Una revisión con ojos frescos, en un chat nuevo | Hallazgos y una decisión |
+| [`seguridad-con-agentes`](skills/seguridad-con-agentes/SKILL.md) | Revisar secretos, permisos del agente, prompt injection y dependencias | `docs/seguridad.md` |
 | **Cada día** | | |
 | [`bitacora`](skills/bitacora/SKILL.md) | Cerrar la sesión: qué se hizo, qué queda y qué sigue mañana | Una entrada en tu bitácora (o `docs/bitacora.md` si no tienes) y los pendientes |
 
-Las que dirigen el trabajo (todas menos `archivos-compartidos`, `antes-del-merge` y `tests-primero`) **solo se
-activan cuando tú las llamas**. Las otras tres el agente puede usarlas solo cuando vienen al caso.
+Las que dirigen el trabajo (todas menos `archivos-compartidos`, `antes-del-merge`, `tests-primero` y
+`seguridad-con-agentes`) **solo se activan cuando tú las llamas**. Las otras cuatro el agente puede usarlas solo
+cuando vienen al caso.
 
 ## En qué orden
 
 **Proyecto nuevo:** `desde-cero` → `reparto` → `contrato` → `worktrees` → en cada worktree, `tests-primero` →
-`revision-independiente` → `antes-del-merge` → `integrar`.
+`revision-independiente` → `antes-del-merge` → `integrar`. Revisa la seguridad con `seguridad-con-agentes` al
+empezar y antes de publicar.
 
 **Código que ya existe:** igual, pero empieza con `analizar-existente`.
 
