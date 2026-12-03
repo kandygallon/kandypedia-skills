@@ -1,3 +1,29 @@
+<p align="center">
+  <img src="assets/banner.png" alt="Skills para trabajar con agentes de IA: planifica antes de programar, reparte el trabajo entre varios agentes sin que se pisen y revisa antes de juntar." width="100%">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/skills-14-c026d3" alt="14 skills">
+  <img src="https://img.shields.io/badge/idioma-español-9836d9" alt="En español">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-0f172a" alt="Licencia MIT"></a>
+  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/estándar-Agent%20Skills-334155" alt="Estándar Agent Skills"></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Cursor-✓-334155" alt="Cursor">
+  <img src="https://img.shields.io/badge/Claude%20Code-✓-334155" alt="Claude Code">
+  <img src="https://img.shields.io/badge/Codex-✓-334155" alt="Codex">
+  <img src="https://img.shields.io/badge/VS%20Code%20(Copilot)-✓-334155" alt="VS Code con GitHub Copilot">
+</p>
+
+<p align="center">
+  <a href="#instalación"><b>Instalación</b></a> ·
+  <a href="#las-skills"><b>Las skills</b></a> ·
+  <a href="#en-qué-orden"><b>En qué orden</b></a> ·
+  <a href="#cómo-está-hecha-cada-skill"><b>Cómo están hechas</b></a> ·
+  <a href="https://kandypedia.com/skills"><b>kandypedia.com/skills</b></a>
+</p>
+
 # kandypedia-skills
 
 **Skills en español para trabajar con agentes de IA**: planificar antes de programar, repartir el trabajo entre
@@ -6,6 +32,10 @@ pendiente.
 
 Funcionan en **Cursor**, **Claude Code**, **Codex** y **VS Code con GitHub Copilot**, porque siguen el estándar abierto
 [Agent Skills](https://agentskills.io).
+
+> 🆕 **Versión 2.1 (3 dic 2026):** lo que aprendí construyendo mi app con tres agentes a la vez. Un archivo de
+> peticiones por tarea, funcionan sin repositorio remoto, reparten también el puerto y el simulador, y `/integrar`
+> busca los fallos que solo aparecen al juntar las ramas.
 
 ## Por qué existen
 
