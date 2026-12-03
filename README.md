@@ -140,3 +140,5 @@ fáciles de adaptar y que se pueden combinar.
 
 👩‍💻 [kandypedia.com](https://kandypedia.com) · Programo desde 2006 y cuento lo que construyo con agentes,
 errores incluidos.
+
+⭐ Si te sirven, dale una estrella al repo: me ayuda a saber qué mejorar y a que lleguen a más gente.
