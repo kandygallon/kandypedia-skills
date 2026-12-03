@@ -3,7 +3,6 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/skills-14-c026d3" alt="14 skills">
   <img src="https://img.shields.io/badge/idioma-español-9836d9" alt="En español">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-0f172a" alt="Licencia MIT"></a>
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/estándar-Agent%20Skills-334155" alt="Estándar Agent Skills"></a>
