@@ -15,7 +15,9 @@ disable-model-invocation: true
 con aprobación.
 
 ## Pasos
-1. Comprueba lo previo: cada rama pasó `/antes-del-merge` y está subida al remoto. Lee en
+**Sin remoto** (proyecto solo local): usa `main` donde pone `origin/main`, sáltate `fetch` y `push`, y no crees ningún remoto por tu cuenta.
+
+1. Comprueba lo previo: cada rama pasó `/antes-del-merge` y está subida al remoto (si lo hay). Lee en
    `docs/reparto.md` las secciones de archivos compartidos e integración final.
 2. Crea la rama `integracion` desde `main` actualizado, en el repositorio principal (no en un worktree
    de tarea). Todo se junta aquí; `main` no se toca.
@@ -26,15 +28,19 @@ con aprobación.
    ```
 3. Propón el orden de merge:
    1. Ramas de las que dependen otras (base, modelos).
-   2. Ramas dueñas de archivos compartidos, con los `REQUESTS.md` ya aplicados.
+   2. Ramas dueñas de archivos compartidos, con los `REQUESTS-<tarea>.md` de las demás ya aplicados.
    3. Ramas independientes.
    4. Al final, tests de punta a punta o tareas de integración.
 
-   **DETENTE.** Presenta el orden y el porqué. No mergees nada hasta que la persona lo confirme.
+   Junta también las **preguntas que dejaron los agentes** en sus informes: casi siempre son decisiones de
+   producto que no podían tomar (un texto, qué cuenta y qué no, a qué pantalla lleva un botón).
+
+   **DETENTE.** Presenta el orden, el porqué y las preguntas. No mergees nada hasta que la persona lo
+   confirme y las conteste: sus respuestas se aplican al integrar cada rama.
 4. Antes de mergear una rama dueña, comprueba que aplicó las peticiones de las demás:
    ```bash
    git fetch origin
-   git show origin/<otra-rama>:REQUESTS.md
+   git show origin/<otra-rama>:REQUESTS-<otra-tarea>.md
    ```
    Si falta alguna, se arregla en la rama dueña, no aquí.
 5. Mergea **una rama cada vez** y verifica antes de pasar a la siguiente:
@@ -43,6 +49,8 @@ con aprobación.
    ```
    Después de cada merge: instala dependencias si cambiaron, pasa tests y build, levanta la app y abre
    lo que aportó esa rama. Si algo falla, sabes qué rama lo causó. Nunca mergees varias de golpe.
+   Anota lo que esta rama hará fallar en las que faltan (una prueba nueva que la siguiente no cumple):
+   cada integración prepara la siguiente.
 6. Si hay conflicto, mira qué hace cada versión (`HEAD` es lo ya integrado; la otra, la rama que
    entra). Quédate con una, combínalas o escribe algo nuevo; quita los marcadores y cierra el merge:
    ```bash
@@ -69,6 +77,9 @@ con aprobación.
 8. Con todo mergeado, verifica el conjunto: tests (también los de punta a punta), linter y build.
    Después levanta la app y úsala: recorre lo que aportó cada tarea y, sobre todo, lo que cruza tareas
    (por ejemplo, entrar con un usuario, crear un producto y verlo en el reporte). En web, mira la consola.
+   Aquí aparecen los fallos **entre** tareas, que ninguna rama podía tener sola: dos pantallas correctas por
+   separado que, juntas, se contradicen (un mismo dato contado de dos formas). Recorre la app de principio a
+   fin, desde una instalación nueva.
 9. Escribe el reporte de integración: ramas integradas y en qué orden, conflictos y cómo se
    resolvieron, reverts, qué verificaste y qué quedó pendiente.
 

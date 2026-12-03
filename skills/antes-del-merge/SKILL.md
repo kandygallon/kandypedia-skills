@@ -18,6 +18,8 @@ description: Revisa una rama terminada antes de darla por lista para mergear: qu
 **No la uses** si todavía estás a mitad de la tarea.
 
 ## Pasos
+**Sin remoto** (proyecto solo local): usa `main` donde pone `origin/main`, sáltate `fetch` y `push`, y no crees ningún remoto por tu cuenta.
+
 1. Lee tu tarea en `docs/reparto.md`: objetivo, entregable, verificación y «Archivos que posee».
    Comprueba punto por punto que hiciste todo lo que pide y ejecuta la verificación que indica.
 2. **Abre la app y úsala.** Que pasen el build y los tests no basta:
@@ -27,6 +29,10 @@ description: Revisa una rama terminada antes de darla por lista para mergear: qu
      el build en verde.
 
    Si algo no funciona, no sigas: arréglalo primero.
+
+   **Esta revisión puede arreglar, no solo mirar**, pero solo en tus archivos: commitea cada arreglo aparte,
+   repite las comprobaciones desde aquí y ponlo en el informe. Si el fallo está en un archivo ajeno, no lo
+   toques: pídelo como en el paso 5.
 3. Pasa los tests y el build del proyecto (`npm test`, `pytest`, `cargo test`…). Si uno falla, mira
    si ya fallaba en `main`. Si lo rompiste tú, arréglalo; no se mergea con un test roto por ti. Si ya
    estaba roto, anótalo para el informe.
@@ -38,10 +44,10 @@ description: Revisa una rama terminada antes de darla por lista para mergear: qu
    git fetch origin
    git diff --stat origin/main...HEAD
    ```
-   - Archivo compartido con dueño: deshaz tu cambio y pídelo en `REQUESTS.md` (ver `/archivos-compartidos`).
+   - Archivo compartido con dueño: deshaz tu cambio y pídelo en tu `REQUESTS-<tarea>.md` (ver `/archivos-compartidos`).
    - Archivo de otra tarea: deshaz tu cambio con `git checkout origin/main -- <archivo>`.
    - Archivo nuevo que no era de nadie: anótalo para el informe.
-   - `REQUESTS.md`: cuando el dueño confirme que lo aplicó, bórralo con `git rm REQUESTS.md`.
+   - Tu `REQUESTS-<tarea>.md`: cuando el dueño confirme que lo aplicó, bórralo con `git rm`.
 
    Mira también el tamaño. Si un cambio pequeño reescribió un archivo entero (el de entrada, la
    configuración, un índice), revisa ese diff línea por línea:
@@ -73,7 +79,7 @@ description: Revisa una rama terminada antes de darla por lista para mergear: qu
    Después del merge, repite los pasos 2 a 4.
 10. Documenta lo que no es obvio: decisiones («usamos X y no Y porque…»), configuración que hace falta
     para que funcione y cualquier API o comando nuevo. No comentes lo evidente.
-11. Sube tu rama: `git push -u origin <rama>` (o `git push` si ya existe en el remoto).
+11. Sube tu rama: `git push -u origin <rama>` (o `git push` si ya existe en el remoto). Sin remoto, no subas nada.
 12. Escribe el informe para la persona: qué hiciste, cómo lo comprobaste, qué falló antes y está
     arreglado, y las excepciones (tests que ya fallaban, archivos nuevos, commits con mal mensaje).
 
@@ -86,7 +92,7 @@ aprobación de la persona.
 - Un informe corto con lo comprobado y las excepciones.
 
 ## Siguiente
-- Si eres dueño de un archivo compartido, aplica los `REQUESTS.md` de las demás ramas (`/archivos-compartidos`).
+- Si eres dueño de un archivo compartido, aplica los `REQUESTS-<tarea>.md` de las demás ramas (`/archivos-compartidos`).
 - `/integrar` cuando todas las ramas hayan pasado esta lista.
 
 Si necesitas un ejemplo completo, lee [references/ejemplo.md](references/ejemplo.md).

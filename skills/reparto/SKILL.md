@@ -36,6 +36,7 @@ Tampoco si aún no tienes especificación: haz eso primero.
    - **Archivos que lee**: los consulta, pero no los cambia. Si necesita cambiarlos, usa `/archivos-compartidos`.
    - **Dependencias**: qué tareas tienen que terminar antes.
    - **Entregable y verificación**: qué funciona al terminar y cómo se prueba sin juntar nada.
+   - **Recursos**, si la app se levanta: su puerto y su simulador o dispositivo, distintos de los demás.
 
    Cada tarea es independiente, completa, limitada y verificable. Si no se puede probar sola, la división está mal.
 4. Comprueba que **cada archivo tiene un dueño, y solo uno**. Los que necesitan varias tareas (rutas, estilos

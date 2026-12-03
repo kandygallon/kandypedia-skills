@@ -19,6 +19,8 @@ description: Da un solo dueño a cada archivo que varias tareas paralelas necesi
 **No la uses** si cada tarea tiene archivos totalmente separados: no hay nada que coordinar.
 
 ## Pasos
+**Sin remoto** (proyecto solo local): usa `main` donde pone `origin/main`, sáltate `fetch` y `push`, y no crees ningún remoto por tu cuenta.
+
 1. Lee `docs/reparto.md` y cruza los «Archivos que posee» de cada tarea. Apunta los que salen en dos
    o más tareas y los que no son de nadie. Revisa también los sospechosos habituales:
 
@@ -31,14 +33,22 @@ description: Da un solo dueño a cada archivo que varias tareas paralelas necesi
    | Textos y traducciones | `translations.js`, `i18n/` | Tarea de contenido |
    | Tests de punta a punta | `e2e.spec.ts` | Tarea de integración o tests |
 
+   **No solo se comparten archivos: también recursos** que los agentes usan a la vez, como el puerto del
+   servidor de desarrollo, el simulador o el dispositivo, la base de datos local o la caché del empaquetador.
+   Se parten igual: uno por tarea, anotado en `docs/reparto.md`.
+
 2. Elimina todos los compartidos que puedas antes de repartir. Lo mejor es partir el archivo en uno
    por sección o por tarea, para que cada parte tenga un dueño. Comprueba que el resultado es idéntico
    al original (mismo build, misma salida, mismos tests) y commitea la partición antes de crear worktrees.
+   Ojo si las partes se vuelven a juntar en código (un índice que mezcla los objetos de cada una): dos
+   partes con la misma clave **se pisan sin dar error**. Dale a cada tarea un prefijo propio para sus claves.
 3. A cada compartido que quede, ponle **un solo dueño**: solo esa tarea lo modifica. Las demás lo leen
    y, si necesitan algo, lo piden.
 4. Elige el protocolo para cada archivo:
-   - **A. Dueño único con `REQUESTS.md` (recomendado).** Las demás tareas no lo tocan: anotan el cambio
-     exacto en un `REQUESTS.md` en la raíz de su rama y el dueño lo aplica.
+   - **A. Dueño único con peticiones (recomendado).** Las demás tareas no lo tocan: anotan el cambio
+     exacto en un archivo de peticiones **con el nombre de su tarea**, `REQUESTS-<tarea>.md`, en la raíz de
+     su rama, y el dueño lo aplica. Uno por tarea: si todas usaran `REQUESTS.md`, ese archivo, el que sirve
+     para no pisarse, chocaría al integrar.
    - **B. Secciones delimitadas.** Si no se puede partir, marca en el archivo una sección por tarea
      (`// ===== RUTAS: PRODUCTOS (dueña: Tarea 2) =====`) y cada tarea escribe solo dentro de la suya.
      Si alguien toca fuera de su sección, habrá conflicto igual.
@@ -50,10 +60,10 @@ description: Da un solo dueño a cada archivo que varias tareas paralelas necesi
    **DETENTE.** Presenta la lista de compartidos, sus dueños y el protocolo. La persona confirma antes
    de commitear el reparto en `main` y crear los worktrees.
 
-6. Si estás trabajando y necesitas un archivo que no es tuyo, no lo edites. Añade a `REQUESTS.md` en
-   tu rama el archivo, el motivo, el cambio exacto y la tarea dueña, y commitéalo por su ruta:
+6. Si estás trabajando y necesitas un archivo que no es tuyo, no lo edites. Añade a `REQUESTS-<tarea>.md`
+   en tu rama el archivo, el motivo, el cambio exacto y la tarea dueña, y commitéalo por su ruta:
    ```bash
-   git add REQUESTS.md
+   git add REQUESTS-tarea-2.md
    git commit -m "docs: pide ruta /products a la tarea de base"
    git push
    ```
@@ -61,17 +71,17 @@ description: Da un solo dueño a cada archivo que varias tareas paralelas necesi
 7. Si eres la tarea dueña, antes de cerrar tu rama lee las peticiones de las demás:
    ```bash
    git fetch origin
-   git show origin/<rama-de-otra-tarea>:REQUESTS.md
+   git show origin/<rama-de-otra-tarea>:REQUESTS-<otra-tarea>.md
    ```
    Aplica las que encajan, commitea el archivo por su ruta y empuja. Si una petición choca con otra o
    cambia algo de negocio, no decidas tú: **DETENTE** y pregúntale a la persona.
-8. Cuando el dueño confirme que aplicó tu petición, borra `REQUESTS.md` de tu rama (`git rm REQUESTS.md`)
-   para que no llegue a la integración ni choque con el de otras ramas.
+8. Cuando el dueño confirme que aplicó tu petición, borra tu archivo de peticiones
+   (`git rm REQUESTS-<tarea>.md`) para que no llegue a `main`.
 
 ## Qué produce
 - Sección «Archivos compartidos» en `docs/reparto.md`: cada archivo con un solo dueño y su protocolo.
 - Orden de integración con las ramas de los dueños primero.
-- `REQUESTS.md` en las ramas que necesitan cambios en archivos ajenos, hasta que el dueño los aplica.
+- `REQUESTS-<tarea>.md` en las ramas que necesitan cambios en archivos ajenos, hasta que el dueño los aplica.
 
 ## Siguiente
 - `/worktrees` para crear un worktree por tarea con el reparto ya commiteado.

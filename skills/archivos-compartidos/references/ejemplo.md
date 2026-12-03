@@ -13,8 +13,8 @@ Archivos compartidos y dueños, tal como quedan en `docs/reparto.md`:
 ```markdown
 ## Archivos compartidos
 
-- `src/routes.js` → Dueña: Tarea 1 (base). Protocolo: dueño único con REQUESTS.md
-- `package.json` → Dueña: Tarea 1 (base). Protocolo: dueño único con REQUESTS.md
+- `src/routes.js` → Dueña: Tarea 1 (base). Protocolo: dueño único con un `REQUESTS-<tarea>.md` por tarea
+- `package.json` → Dueña: Tarea 1 (base). Protocolo: dueño único con un `REQUESTS-<tarea>.md` por tarea
 - `src/types.ts` → Dueña: Tarea 2 (productos). Los demás, solo lectura
 
 ## Integración final
@@ -42,7 +42,7 @@ git push origin tarea-1-base
 
 ## Paso 2: la Tarea 2 pide su ruta
 
-No toca `src/routes.js`. Crea `REQUESTS.md` en la raíz de su rama:
+No toca `src/routes.js`. Crea `REQUESTS-tarea-2.md` en la raíz de su rama:
 
 ````markdown
 # Peticiones de cambios en archivos compartidos
@@ -61,14 +61,14 @@ import ProductList from './pages/ProductList';
 ````
 
 ```bash
-git add REQUESTS.md
+git add REQUESTS-tarea-2.md
 git commit -m "docs: pide la ruta /products a la tarea de base"
 git push origin tarea-2-productos
 ```
 
 ## Paso 3: la Tarea 3 hace lo mismo
 
-Su `REQUESTS.md` pide `{ path: '/reports', component: Reports }` y la dependencia que necesite:
+Su `REQUESTS-tarea-3.md` pide `{ path: '/reports', component: Reports }` y la dependencia que necesite:
 
 ````markdown
 ## package.json
@@ -87,8 +87,8 @@ Su `REQUESTS.md` pide `{ path: '/reports', component: Reports }` y la dependenci
 
 ```bash
 git fetch origin
-git show origin/tarea-2-productos:REQUESTS.md
-git show origin/tarea-3-reportes:REQUESTS.md
+git show origin/tarea-2-productos:REQUESTS-tarea-2.md
+git show origin/tarea-3-reportes:REQUESTS-tarea-3.md
 ```
 
 ```js
@@ -110,10 +110,10 @@ git commit -m "feat(rutas): añade productos y reportes"
 git push origin tarea-1-base
 ```
 
-Las tareas 2 y 3, cuando la dueña confirma, quitan su `REQUESTS.md`:
+Las tareas 2 y 3, cuando la dueña confirma, quitan su archivo de peticiones (cada una el suyo):
 
 ```bash
-git rm REQUESTS.md
+git rm REQUESTS-tarea-2.md
 git commit -m "docs: quita peticiones ya aplicadas"
 git push
 ```

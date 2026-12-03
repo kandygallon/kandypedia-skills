@@ -73,6 +73,10 @@ principal.
    - toca solo los archivos de su tarea;
    - commitea en su rama añadiendo los archivos por su ruta (`git add src/services/auth.js`), nunca en `main`.
 
+   Si la app se levanta, cada agente usa **su** puerto y **su** simulador o dispositivo, los de
+   `docs/reparto.md`, nunca el que esté encendido. Y nadie usa `git stash`: la pila de stash es una sola para
+   todos los worktrees, y un agente podría recuperar el trabajo de otro.
+
    No borres un worktree mientras su agente trabaja en él: perderías sus cambios.
 7. Cuando `/integrar` haya juntado todas las ramas, borra los worktrees y las ramas desde el repo principal:
 

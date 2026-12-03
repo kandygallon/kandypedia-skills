@@ -26,7 +26,7 @@ git pull origin main
 git checkout -b integracion
 
 git fetch origin
-git show origin/tarea-2-productos:REQUESTS.md   # ¿ya aplicado en tarea-1-base?
+git show origin/tarea-2-productos:REQUESTS-tarea-2.md   # ¿ya aplicado en tarea-1-base?
 
 git merge --no-ff origin/tarea-1-base
 npm install && npm test && npm run build

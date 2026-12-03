@@ -48,7 +48,7 @@ una ruta. Se revisa:
 git diff origin/main...HEAD -- src/main.js
 ```
 
-Si el agente lo reescribió, se deshace y el cambio que hacía falta se pide al dueño en `REQUESTS.md`:
+Si el agente lo reescribió, se deshace y el cambio que hacía falta se pide al dueño en `REQUESTS-tarea-2.md`:
 
 ```bash
 git checkout origin/main -- src/main.js
@@ -123,7 +123,7 @@ echo "Ahora abre la app y usa la pantalla que tocaste."
 - App: creé, edité y borré un producto desde /productos. Consola sin errores.
 - Tests: 18 pasan. `auth.test.js` ya fallaba en main (no es de esta tarea).
 - Linter: sin errores en mis archivos.
-- Fronteras: solo mis tres archivos. Deshice un cambio en `src/main.js`; la ruta la pedí en REQUESTS.md
+- Fronteras: solo mis tres archivos. Deshice un cambio en `src/main.js`; la ruta la pedí en `REQUESTS-tarea-2.md`
   y la dueña ya la aplicó.
 - Commits: dos se llaman «wip». No los he tocado; si quieres, squash al mergear.
 - Rama subida: `tarea-2-productos`.
