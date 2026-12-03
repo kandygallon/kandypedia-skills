@@ -32,8 +32,8 @@ disable-model-invocation: true
   el agente decide si usarla leyendo solo esto. Máximo unos 300 caracteres. **Nunca** «antes de cualquier cosa».
 - **`disable-model-invocation: true`** solo en las skills que dirigen el trabajo y que debe lanzar la persona:
   `desde-cero`, `analizar-existente`, `extraer-reglas`, `consolidar-reglas`, `reparto`, `contrato`, `worktrees`,
-  `integrar`, `revision-independiente`, `verificar-equivalencia`, `bitacora`. Las demás (`archivos-compartidos`, `antes-del-merge`, `tests-primero`) el agente puede
-  usarlas solo cuando vienen al caso.
+  `integrar`, `revision-independiente`, `verificar-equivalencia`, `bitacora`. Las demás (`archivos-compartidos`, `antes-del-merge`, `tests-primero`,
+  `seguridad-con-agentes`) el agente puede usarlas solo cuando vienen al caso.
 
 ## Cuerpo del `SKILL.md`
 
